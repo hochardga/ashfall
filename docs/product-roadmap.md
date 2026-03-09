@@ -31,39 +31,39 @@
 **Phase prompt - give this to your coding agent:**
 > "Read docs/product-roadmap.md and find Phase 0. Then read only the Reference sections listed above from docs/prd.md and docs/product-vision.md. Continue from the first unchecked task. After each task, mark it complete in the roadmap. When all tasks are done, create a branch `phase-0/foundation-and-setup`, commit, push, and open a PR for review."
 
-- [ ] **TASK-001** - Initialize Next.js App Router project with TypeScript and Tailwind
+- [x] **TASK-001** - Initialize Next.js App Router project with TypeScript and Tailwind
   Files: `package.json`, `src/app/layout.tsx`, `src/app/page.tsx`, `tailwind.config.ts`
   Notes: Use web-first project scaffold and confirm `npm run dev` starts without errors.
 
-- [ ] **TASK-002** - Install and configure Convex client/backend scaffolding
+- [x] **TASK-002** - Install and configure Convex client/backend scaffolding
   Files: `convex/`, `convex.json`, `.env.local`, `src/lib/convex-client.ts`
   Notes: Ensure local `convex dev` works and frontend can call a test query.
 
-- [ ] **TASK-003** - Configure Convex Auth baseline flow and protected route middleware
+- [x] **TASK-003** - Configure Convex Auth baseline flow and protected route middleware
   Files: `convex/auth.config.ts`, `src/middleware.ts`, `src/lib/auth.ts`, `src/app/(auth)/sign-in/page.tsx`
   Notes: Follow PRD §10, including redirect to onboarding for first-time users.
 
-- [ ] **TASK-004** - Implement design tokens in CSS and Tailwind extend block
+- [x] **TASK-004** - Implement design tokens in CSS and Tailwind extend block
   Files: `src/styles/tokens.css`, `tailwind.config.ts`, `src/app/globals.css`
   Notes: Use exact token names from PRD §9 and vision design direction.
 
-- [ ] **TASK-005** - Create base layout shell (header, nav, content container)
+- [x] **TASK-005** - Create base layout shell (header, nav, content container)
   Files: `src/components/layout/AppShell.tsx`, `src/app/(app)/layout.tsx`, `src/components/ui/*`
   Notes: Establish responsive layout with dark noir base styles.
 
-- [ ] **TASK-006** - Add lint/typecheck/test scripts and baseline CI workflow
+- [x] **TASK-006** - Add lint/typecheck/test scripts and baseline CI workflow
   Files: `package.json`, `.github/workflows/ci.yml`, `tsconfig.json`
   Notes: Include lint, typecheck, unit test commands in CI.
 
-- [ ] **TASK-007** - Set up environment variable validation
+- [x] **TASK-007** - Set up environment variable validation
   Files: `src/lib/env.ts`, `.env.example`
   Notes: Validate required keys for Convex, Polar, and analytics at startup.
 
-- [ ] **TASK-008** - Build placeholder routes for dashboard, case, resolution, billing
+- [x] **TASK-008** - Build placeholder routes for dashboard, case, resolution, billing
   Files: `src/app/dashboard/page.tsx`, `src/app/case/[caseSlug]/page.tsx`, `src/app/resolution/[caseSlug]/page.tsx`, `src/app/account/billing/page.tsx`
   Notes: Keep routes functional with placeholder content and auth gating.
 
-- [ ] **TASK-009** - Verify local developer workflow end-to-end
+- [x] **TASK-009** - Verify local developer workflow end-to-end
   Files: `README.md`
   Notes: Document setup steps (`npm install`, `convex dev`, `npm run dev`) and run a full smoke check.
 
