@@ -62,4 +62,19 @@ describe("SignOutButton", () => {
       expect(assignMock).toHaveBeenCalledWith("/");
     });
   });
+
+  it("shows a recovery message and stays put when sign-out fails", async () => {
+    const user = userEvent.setup();
+    signOutMock.mockRejectedValueOnce(new Error("fail"));
+
+    render(<SignOutButton />);
+
+    await user.click(screen.getByRole("button", { name: "Sign Out" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Unable to sign out right now. Try again.",
+    );
+    expect(assignMock).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Sign Out" })).toBeEnabled();
+  });
 });

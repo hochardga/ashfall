@@ -164,7 +164,7 @@ Steps:
 1. Try submitting with both fields empty.
 2. Enter a display name only and submit.
 3. Enter an alias with spaces or invalid punctuation and submit.
-4. Enter valid values and stop before submitting.
+4. Provide valid values, then pause before submitting.
 
 Expected:
 
@@ -375,5 +375,5 @@ Result:
 ## Exit checklist
 
 - [x] All critical tests passed
-- [ ] Any failures were written down with route, repro steps, and screenshots if needed
-- [ ] Any unclear behavior was labeled as either expected placeholder behavior or a bug
+- [ ] If any failures occurred, they were written down with route, repro steps, and screenshots if needed
+- [ ] If any unclear behavior remained, it was labeled as either expected placeholder behavior or a bug

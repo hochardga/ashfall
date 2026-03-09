@@ -3,7 +3,12 @@ import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 
 function normalizeAlias(value: string) {
-  return value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-");
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9-]/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 export const viewer = query({
