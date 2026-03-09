@@ -33,11 +33,11 @@ export const completeOnboarding = mutation({
     const alias = normalizeAlias(args.alias);
 
     if (!displayName) {
-      throw new Error("Display name is required.");
+      return { ok: false as const, error: "Display name is required." };
     }
 
     if (!alias || alias.length < 3) {
-      throw new Error("Alias must be at least 3 characters.");
+      return { ok: false as const, error: "Alias must be at least 3 characters." };
     }
 
     const existingUser = await ctx.db
@@ -46,7 +46,7 @@ export const completeOnboarding = mutation({
       .unique();
 
     if (existingUser && existingUser._id !== userId) {
-      throw new Error("Alias is already taken.");
+      return { ok: false as const, error: "Alias is already taken." };
     }
 
     await ctx.db.patch(userId, {
@@ -56,6 +56,6 @@ export const completeOnboarding = mutation({
       role: "member",
     });
 
-    return await ctx.db.get(userId);
+    return { ok: true as const };
   },
 });

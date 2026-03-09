@@ -5,6 +5,28 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { api } from "../../../convex/_generated/api";
 
+function getOnboardingErrorMessage(error: unknown) {
+  const message = error instanceof Error ? error.message : "";
+
+  if (message.includes("Alias is already taken.")) {
+    return "Alias is already taken.";
+  }
+
+  if (message.includes("Display name is required.")) {
+    return "Display name is required.";
+  }
+
+  if (message.includes("Alias must be at least 3 characters.")) {
+    return "Alias must be at least 3 characters.";
+  }
+
+  if (message.includes("UNAUTHORIZED")) {
+    return "Your session expired. Sign in again.";
+  }
+
+  return "Unable to save profile.";
+}
+
 export function OnboardingForm({ nextPath }: { nextPath: string }) {
   const router = useRouter();
   const completeOnboarding = useMutation(api.users.completeOnboarding);
@@ -19,11 +41,17 @@ export function OnboardingForm({ nextPath }: { nextPath: string }) {
     setIsSubmitting(true);
 
     try {
-      await completeOnboarding({ displayName, alias });
+      const result = await completeOnboarding({ displayName, alias });
+
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+
       router.push(nextPath);
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to save profile.");
+      setError(getOnboardingErrorMessage(err));
     } finally {
       setIsSubmitting(false);
     }

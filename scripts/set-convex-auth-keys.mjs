@@ -2,7 +2,9 @@ import { spawnSync } from "node:child_process";
 import { exportJWK, exportPKCS8, generateKeyPair } from "jose";
 
 async function main() {
-  const { privateKey, publicKey } = await generateKeyPair("RS256");
+  const { privateKey, publicKey } = await generateKeyPair("RS256", {
+    extractable: true,
+  });
   const jwtPrivateKey = (await exportPKCS8(privateKey))
     .trimEnd()
     .replace(/\n/g, " ");
