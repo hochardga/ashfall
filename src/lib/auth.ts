@@ -42,6 +42,23 @@ export async function requireOnboardedUser(pathname: string) {
   return user;
 }
 
+export async function requireOnboardedViewer(pathname: string) {
+  const viewer = await getViewerState();
+
+  if (!viewer.token || !viewer.user) {
+    redirect(`/sign-in?next=${encodeURIComponent(pathname)}`);
+  }
+
+  if (!viewer.user.onboardingCompleted) {
+    redirect(`/onboarding?next=${encodeURIComponent(pathname)}`);
+  }
+
+  return {
+    token: viewer.token,
+    user: viewer.user,
+  };
+}
+
 export async function requirePendingOnboarding(nextPath = "/dashboard") {
   const user = await requireAuthenticatedUser("/onboarding");
 

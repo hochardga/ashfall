@@ -42,6 +42,9 @@ npm run convex:auth:keys
 - `CONVEX_SITE_URL` should match `NEXT_PUBLIC_CONVEX_SITE_URL`
 - `AUTH_SECRET`
 - `POLAR_ACCESS_TOKEN`
+- `POLAR_PRODUCT_MONTHLY_ID`
+- `POLAR_PRODUCT_ANNUAL_ID`
+- `POLAR_SERVER` (`sandbox` for test mode, `production` for live)
 - `POLAR_WEBHOOK_SECRET`
 - `POLAR_ORGANIZATION_ID`
 - `NEXT_PUBLIC_APP_URL`
@@ -73,3 +76,14 @@ Manual flow verified in Phase 0:
 4. Submit display name and alias.
 5. Confirm protected `/dashboard` renders inside the app shell.
 6. Confirm placeholder navigation reaches `/case/[caseSlug]`, `/resolution/[caseSlug]`, and `/account/billing` once authenticated.
+
+## Billing and entitlement flow
+
+Phase 2 adds:
+
+- Convex-backed case progression and solved-state persistence
+- Polar checkout creation and customer portal actions
+- Polar webhook processing at `POST /api/polar/webhook`
+- Server-side premium-case entitlement gating
+
+For test-mode payment validation, follow [docs/payment-test-checklist.md](/Users/gregoryhochard/Development/ashfall/docs/payment-test-checklist.md).

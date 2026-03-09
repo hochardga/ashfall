@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", hint: "Cases" },
-  { href: "/case/nightglass-archive", label: "Field File", hint: "Evidence" },
+  { href: "/case/nightglass-archive", label: "Nightglass", hint: "Field file" },
   { href: "/resolution/nightglass-archive", label: "Resolution", hint: "Summary" },
   { href: "/account/billing", label: "Billing", hint: "Membership" },
 ];
@@ -71,7 +71,7 @@ export function AppShell({
             })}
           </nav>
           <div className="mt-6 flex items-center justify-between border-t border-ashfall-border/70 pt-4">
-            <p className="text-sm text-ashfall-text-muted">Dark-noir base shell</p>
+            <p className="text-sm text-ashfall-text-muted">Cases, billing, and debriefs live here</p>
             <SignOutButton />
           </div>
         </aside>
@@ -82,11 +82,10 @@ export function AppShell({
                 Operations Board
               </p>
               <p className="mt-2 text-sm text-ashfall-text-muted">
-                Every protected route now inherits a consistent shell, tokenized
-                typography, and room for investigation-specific modules.
+                Protected routes now carry live case progression, premium entitlement state, and resolution flow without leaving the app shell.
               </p>
             </div>
-            <StatusBadge tone="info">Phase 0</StatusBadge>
+            <StatusBadge tone="info">Phase 2</StatusBadge>
           </header>
           <main className="pb-8">{children}</main>
         </div>

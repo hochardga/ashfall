@@ -1,34 +1,73 @@
+import { BillingCard } from "@/components/features/billing/BillingCard";
 import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { env } from "@/lib/env";
+import { getViewerEntitlement } from "@/lib/entitlement";
 
-export default function BillingPage() {
+function formatDate(value: number | null) {
+  if (!value) {
+    return null;
+  }
+
+  return new Intl.DateTimeFormat("en-US", {
+    dateStyle: "medium",
+  }).format(value);
+}
+
+function getViewState(value: string | string[] | undefined) {
+  const checkout = Array.isArray(value) ? value[0] : value;
+
+  if (checkout === "success" || checkout === "cancelled" || checkout === "error") {
+    return checkout;
+  }
+
+  return "default";
+}
+
+export default async function BillingPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const { entitlement } = await getViewerEntitlement("/account/billing");
+  const viewState = getViewState(params.checkout);
+  const returnToValue = Array.isArray(params.returnTo) ? params.returnTo[0] : params.returnTo;
+  const returnTo = returnToValue?.startsWith("/") ? returnToValue : null;
+  const billingReturnUrl = new URL("/account/billing", env.NEXT_PUBLIC_APP_URL);
+
+  if (returnTo) {
+    billingReturnUrl.searchParams.set("returnTo", returnTo);
+  }
+
   return (
     <div className="grid gap-6 xl:grid-cols-[1.3fr_0.9fr]">
-      <Card
-        eyebrow="Membership"
-        footer={<p className="text-sm text-ashfall-text-muted">Polar checkout, webhook handling, and entitlement messaging ship in Phase 2.</p>}
-        title="Billing placeholder"
-      >
+      <BillingCard
+        hasBillingPortal={Boolean(entitlement.polarCustomerId)}
+        hasPendingEntitlement={
+          viewState === "success" && !entitlement.hasActiveSubscription
+        }
+        plan={entitlement.plan}
+        renewalDate={formatDate(entitlement.currentPeriodEnd)}
+        returnTo={returnTo}
+        returnUrl={billingReturnUrl.toString()}
+        status={entitlement.status}
+        viewState={viewState}
+      />
+      <Card eyebrow="State" title="Billing lane">
         <div className="flex flex-wrap gap-3">
-          <StatusBadge tone="warning">No active plan</StatusBadge>
-          <StatusBadge tone="info">Polar integration pending</StatusBadge>
+          <StatusBadge tone={entitlement.hasActiveSubscription ? "success" : "warning"}>
+            {entitlement.hasActiveSubscription ? "Entitled" : "No entitlement"}
+          </StatusBadge>
+          {entitlement.checkoutStatus ? (
+            <StatusBadge tone="info">
+              Checkout {entitlement.checkoutStatus.replace(/_/g, " ")}
+            </StatusBadge>
+          ) : null}
         </div>
-        <p className="mt-5 max-w-2xl text-ashfall-text-muted">
-          The account route is live and protected. It is ready for subscription
-          state, checkout CTA wiring, and plan management once payment flows are
-          implemented.
+        <p className="mt-5 text-sm text-ashfall-text-muted">
+          Polar remains the source of truth for renewal state. This page reads the Convex entitlement snapshot that webhook processing maintains, so premium access never depends on client-only flags.
         </p>
-      </Card>
-      <Card eyebrow="Actions" title="Membership controls">
-        <div className="space-y-3">
-          <Button className="w-full justify-center" disabled size="lg">
-            Launch checkout
-          </Button>
-          <Button className="w-full justify-center" disabled size="lg" variant="secondary">
-            Manage membership
-          </Button>
-        </div>
       </Card>
     </div>
   );

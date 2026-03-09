@@ -137,45 +137,45 @@
 **Phase prompt - give this to your coding agent:**
 > "Read docs/product-roadmap.md and find Phase 2. Read only the listed Reference sections from docs/prd.md and docs/product-vision.md. Continue from the first unchecked task, marking checkboxes as complete. After all tasks, open PR on branch `phase-2/resolution-billing-and-entitlement`."
 
-- [ ] **TASK-020** - Create subscriptions table and entitlement query layer in Convex
+- [x] **TASK-020** - Create subscriptions table and entitlement query layer in Convex
   Files: `convex/schema.ts`, `convex/subscriptions.ts`
   Notes: Add status model and helper for `hasActiveSubscription` checks.
 
-- [ ] **TASK-021** - Implement Polar checkout session creation mutation
+- [x] **TASK-021** - Implement Polar checkout session creation mutation
   Files: `convex/subscriptions.ts`, `src/lib/polar.ts`
   Notes: Support monthly and annual plans with return URL handling.
 
-- [ ] **TASK-022** - Implement Polar webhook endpoint and signature verification
+- [x] **TASK-022** - Implement Polar webhook endpoint and signature verification
   Files: `src/app/api/polar/webhook/route.ts`, `convex/webhooks.ts`
   Notes: Process `subscription.created`, `subscription.updated`, `subscription.canceled`, `checkout.completed`.
 
-- [ ] **TASK-023** - Wire premium-case gating middleware and UI paywall components
+- [x] **TASK-023** - Wire premium-case gating middleware and UI paywall components
   Files: `src/lib/entitlement.ts`, `src/components/features/billing/PaywallModal.tsx`, `src/app/case/[caseSlug]/page.tsx`
   Notes: Never trust client-only gating; enforce server-side checks.
 
-- [ ] **TASK-024** - Build billing/account page with plan status and manage-portal action
+- [x] **TASK-024** - Build billing/account page with plan status and manage-portal action
   Files: `src/app/account/billing/page.tsx`, `src/components/features/billing/BillingCard.tsx`
   Notes: Show renewal date and status from subscription query.
 
-- [ ] **TASK-025** - Implement final case resolution route and solved-state persistence
+- [x] **TASK-025** - Implement final case resolution route and solved-state persistence
   Files: `src/app/resolution/[caseSlug]/page.tsx`, `convex/cases.ts`
   Notes: Block access when unresolved objectives remain.
 
-- [ ] **TASK-026** - Add checkout and webhook failure handling states
+- [x] **TASK-026** - Add checkout and webhook failure handling states
   Files: `src/components/features/billing/*`, `convex/webhooks.ts`, `src/app/account/billing/page.tsx`
   Notes: Include retry actions and pending entitlement UI.
 
-- [ ] **TASK-027** - Add entitlement-aware dashboard badges and locked/unlocked copy
+- [x] **TASK-027** - Add entitlement-aware dashboard badges and locked/unlocked copy
   Files: `src/components/features/cases/CaseCard.tsx`, `src/app/dashboard/page.tsx`
   Notes: Ensure users understand what is playable now versus locked.
 
-- [ ] **TASK-028** - Add audit logs for subscription state transitions
+- [x] **TASK-028** - Add audit logs for subscription state transitions
   Files: `convex/subscriptionEvents.ts`, `convex/webhooks.ts`
   Notes: Log event IDs to keep webhook processing idempotent and debuggable.
 
 - [ ] **TASK-029** - Verify payment flows in test mode and document QA checklist
   Files: `docs/payment-test-checklist.md`, `README.md`
-  Notes: Cover success, cancel, failed payment, delayed webhook scenarios.
+  Notes: QA checklist added; live sandbox verification is blocked locally until `POLAR_PRODUCT_MONTHLY_ID` and `POLAR_PRODUCT_ANNUAL_ID` are configured.
 
 ## Phase 3: Polish and Launch Prep
 
