@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "createdAt": "2026-03-08T23:32:53Z",
+    "updatedAt": "2026-03-08T23:32:53Z",
+    "version": "1.0",
+    "plaidVersion": "1.0"
+  },
+  "creator": {
+    "name": "Gerg",
+    "expertise": "Software engineering, consulting, and customer-focused product roles for software tools; strong product delivery background, but no published games yet.",
+    "background": "I love making useful tools for people. Outside of my day job, I have always wanted to use my creativity to create something users would enjoy. While I've tinkered for years, I haven't published anything yet. I enjoy building non-traditional games that are text-heavy and rely on storytelling and critical thinking."
+  },
+  "purpose": {
+    "whoYouHelp": "Adults (25-45) who love true crime and puzzle nights, but want a premium mystery experience they can play on demand without buying physical boxes.",
+    "problemYouSolve": "They love mystery experiences, but physical kits are expensive, slow to ship, and one-and-done, so the hobby feels inconvenient and costly to maintain.",
+    "desiredTransformation": "Users move from occasional novelty purchases to a consistent, affordable mystery hobby where each new case feels exciting, while shifting from passive true-crime consumption to active investigation that feels smart, immersive, and socially connective.",
+    "whyYou": "I combine deep software engineering experience with customer-facing instincts, so I can build a smooth product while staying focused on what players actually value in the experience."
+  },
+  "product": {
+    "name": "Ashfall Investigative Collective",
+    "oneLiner": "Ashfall Investigative Collective brings digital murder-mystery cases to your phone and immerses you as an investigator for an imaginary agency.",
+    "howItWorks": "They are onboarded as a new investigator, choose a case file, review the agency director's briefing, read objectives, inspect evidence (documents, transcripts, photos), and fulfill objectives when confident, eventually solving the case.",
+    "keyCapabilities": [
+      "Investigator onboarding and agency identity setup (immersive sign up)",
+      "Case selection and progression tracking",
+      "Multimedia evidence viewer",
+      "Objective-based mission system",
+      "Final case resolution flow"
+    ],
+    "platform": "cross-platform",
+    "marketDifferentiation": "Unlike physical mystery kits, Ashfall delivers premium episodic investigations instantly on phone/web with lower ongoing cost and no shipping friction.",
+    "magicMoment": "The player pieces together two subtle clues from different evidence files, completes a key objective, and unlocks a director update that reframes the whole case."
+  },
+  "audience": {
+    "primaryUser": "Maya (32), marketing manager: she works a mentally busy job and decompresses with true-crime podcasts at night. She wants an engaging challenge that feels smarter than scrolling but easier to start than planning a full game night.",
+    "secondaryUsers": [
+      "Couples and friends who co-investigate together as a recurring at-home activity and want shared progress across sessions."
+    ],
+    "currentAlternatives": "Direct: Hunt A Killer / Unsolved Case Files. Adjacent: mystery narrative apps and escape-room style mobile games. Workaround: true-crime podcasts plus Reddit theory threads instead of interactive play.",
+    "frustrations": "Current options fail on three fronts: functionally, physical kits are one-and-done and slow to access while many digital alternatives lack depth; emotionally, options can feel gimmicky or passive and break immersion; practically, per-case cost and shipping friction make it hard to sustain as a regular hobby."
+  },
+  "business": {
+    "revenueModel": "subscription",
+    "initialGoal": "Launch closed beta with waitlist plus two polished cases; get 25 active testers, 10 detailed feedback interviews, and 80% case completion.",
+    "sixMonthVision": "Stable content pipeline with repeatable case production, a loyal early community, and enough revenue traction to justify part-time focus.",
+    "constraints": "Part-time build (10-15 hours/week), lean budget, strong engineering but limited game-writing pipeline initially.",
+    "goToMarket": "Launch-driven approach: polish a teaser case, run Product Hunt, pair with creator outreach, and use short-form clips to drive signups quickly."
+  },
+  "feeling": {
+    "brandPersonality": "The seasoned detective: methodical, observant, and serious without being cold.",
+    "visualMood": "Noir modern: charcoal and ink backgrounds, paper evidence textures, muted crimson accents, editorial serif plus clean sans, with cinematic tension.",
+    "toneOfVoice": "Atmospheric detective: cinematic and tense but clear, with mission-focused language that maintains mystery while keeping instructions understandable.",
+    "antiPatterns": "Never feel cluttered or confusing: avoid dense walls of unstructured text, unclear objective states, and hidden critical actions."
+  },
+  "techStack": {
+    "appType": "cross-platform",
+    "frontend": {
+      "choice": "Next.js",
+      "rationale": "Web-first strategy for fastest initial launch, strong ecosystem support, and high implementation velocity with the option to expand to mobile later."
+    },
+    "backend": {
+      "choice": "Convex",
+      "rationale": "Fast solo development with TypeScript-native backend functions, real-time updates, and minimal infrastructure overhead."
+    },
+    "database": {
+      "choice": "Convex Database",
+      "rationale": "Native fit with Convex backend, reducing setup complexity while supporting evolving case and evidence data models."
+    },
+    "auth": {
+      "choice": "Convex Auth",
+      "rationale": "Native integration with Convex for low-friction implementation of immersive investigator account flows."
+    },
+    "payments": {
+      "choice": "Polar",
+      "rationale": "Fast subscription setup aligned with a lean MVP and recurring case-based membership model."
+    }
+  },
+  "tooling": {
+    "codingAgent": "other",
+    "codingAgentName": "OpenAI Codex"
+  }
+}
