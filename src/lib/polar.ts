@@ -22,23 +22,6 @@ export type PolarSubscriptionEvent = Extract<
 
 type HeaderSource = Headers | Record<string, string | null | undefined>;
 
-export const billingPlans: Record<
-  BillingPlan,
-  {
-    description: string;
-    label: string;
-  }
-> = {
-  annual: {
-    description: "Full premium archive access billed once a year.",
-    label: "Annual",
-  },
-  monthly: {
-    description: "Premium archive access with monthly billing.",
-    label: "Monthly",
-  },
-};
-
 function readRequiredEnv(name: string) {
   const value = process.env[name];
 
@@ -88,9 +71,21 @@ export function getPlanFromPolarProductId(productId?: string | null) {
   return undefined;
 }
 
+export function getValidatedReturnUrl(returnUrl: string) {
+  const appUrl = new URL(readRequiredEnv("NEXT_PUBLIC_APP_URL"));
+  const url = new URL(returnUrl, appUrl);
+
+  if (url.origin !== appUrl.origin) {
+    throw new Error("INVALID_RETURN_URL");
+  }
+
+  return url;
+}
+
 export function buildPolarCheckoutUrls(returnUrl: string) {
-  const successUrl = new URL(returnUrl);
-  const cancelUrl = new URL(returnUrl);
+  const validatedReturnUrl = getValidatedReturnUrl(returnUrl);
+  const successUrl = new URL(validatedReturnUrl);
+  const cancelUrl = new URL(validatedReturnUrl);
 
   successUrl.searchParams.set("checkout", "success");
   successUrl.searchParams.set("checkoutId", "{CHECKOUT_ID}");

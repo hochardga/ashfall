@@ -119,6 +119,7 @@ export const handlePolar = action({
 
       if (isPolarSubscriptionEvent(event)) {
         const result = await ctx.runMutation(internal.subscriptions.applyPolarState, {
+          cancelAtPeriodEnd: event.data.cancelAtPeriodEnd,
           checkoutId: event.data.checkoutId ?? undefined,
           currentPeriodEnd: event.data.currentPeriodEnd.getTime(),
           endedAt: event.data.endedAt?.getTime(),

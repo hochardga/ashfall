@@ -58,6 +58,15 @@ export function ObjectiveSubmissionForm({
           }, 300);
         }
       })
+      .catch((error) => {
+        setFeedback({
+          message:
+            error instanceof Error
+              ? error.message
+              : "Submission failed. Retry in a moment.",
+          tone: "error",
+        });
+      })
       .finally(() => {
         setIsPending(false);
       });

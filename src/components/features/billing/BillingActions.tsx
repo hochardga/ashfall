@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { api } from "../../../../convex/_generated/api";
 import type { BillingPlan } from "@/lib/case-content";
-import { billingPlans } from "@/lib/polar";
+import { billingPlans } from "@/lib/billing";
 import { Button } from "@/components/ui/button";
 
 type BillingActionsProps = {

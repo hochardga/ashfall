@@ -8,6 +8,8 @@ import { Card } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/status-badge";
 
 type BillingCardProps = {
+  cancelAtPeriodEnd: boolean;
+  hasActiveSubscription: boolean;
   hasBillingPortal: boolean;
   hasPendingEntitlement: boolean;
   plan: "monthly" | "annual" | null;
@@ -27,6 +29,8 @@ function formatPlan(plan: BillingCardProps["plan"]) {
 }
 
 export function BillingCard({
+  cancelAtPeriodEnd,
+  hasActiveSubscription,
   hasBillingPortal,
   hasPendingEntitlement,
   plan,
@@ -95,6 +99,10 @@ export function BillingCard({
         <p className="mt-5 text-sm text-ashfall-info">
           Payment finished, but entitlement is still waiting on the Polar webhook. This page will refresh automatically for the next minute.
         </p>
+      ) : cancelAtPeriodEnd ? (
+        <p className="mt-5 text-sm text-ashfall-warning">
+          This membership is scheduled to cancel at the end of the current billing period. You can reactivate or change it from the billing controls below.
+        </p>
       ) : (
         <p className="mt-5 text-sm text-ashfall-text-muted">
           Membership unlocks premium investigations, keeps entitlement server-side, and lets you manage renewal state from Polar’s hosted portal.
@@ -104,7 +112,7 @@ export function BillingCard({
         <BillingActions
           hasBillingPortal={hasBillingPortal}
           returnUrl={returnUrl}
-          showCheckoutButtons={!plan}
+          showCheckoutButtons={!hasActiveSubscription}
         />
       </div>
     </Card>

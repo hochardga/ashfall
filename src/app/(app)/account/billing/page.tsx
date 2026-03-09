@@ -43,6 +43,8 @@ export default async function BillingPage({
   return (
     <div className="grid gap-6 xl:grid-cols-[1.3fr_0.9fr]">
       <BillingCard
+        cancelAtPeriodEnd={entitlement.cancelAtPeriodEnd}
+        hasActiveSubscription={entitlement.hasActiveSubscription}
         hasBillingPortal={Boolean(entitlement.polarCustomerId)}
         hasPendingEntitlement={
           viewState === "success" && !entitlement.hasActiveSubscription

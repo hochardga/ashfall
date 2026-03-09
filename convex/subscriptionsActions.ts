@@ -4,7 +4,12 @@ import { getAuthUserId } from "@convex-dev/auth/server";
 import { v } from "convex/values";
 import { api, internal } from "./_generated/api";
 import { action } from "./_generated/server";
-import { getPolarClient, getPolarProductId, buildPolarCheckoutUrls } from "../src/lib/polar";
+import {
+  buildPolarCheckoutUrls,
+  getPolarClient,
+  getPolarProductId,
+  getValidatedReturnUrl,
+} from "../src/lib/polar";
 
 export const createCheckout = action({
   args: {
@@ -75,7 +80,7 @@ export const createCustomerPortalSession = action({
     const polar = getPolarClient();
     const session = await polar.customerSessions.create({
       customerId: subscription.polarCustomerId,
-      returnUrl: args.returnUrl,
+      returnUrl: getValidatedReturnUrl(args.returnUrl).toString(),
     });
 
     return {

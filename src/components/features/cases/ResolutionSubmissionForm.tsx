@@ -52,6 +52,15 @@ export function ResolutionSubmissionForm({
           }, 300);
         }
       })
+      .catch((error) => {
+        setFeedback({
+          message:
+            error instanceof Error
+              ? error.message
+              : "Resolution failed. Retry in a moment.",
+          tone: "error",
+        });
+      })
       .finally(() => {
         setIsPending(false);
       });

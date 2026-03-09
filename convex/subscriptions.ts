@@ -161,6 +161,7 @@ export const recordCheckoutSession = internalMutation({
 
 export const applyPolarState = internalMutation({
   args: {
+    cancelAtPeriodEnd: v.optional(v.boolean()),
     checkoutId: v.optional(v.string()),
     checkoutStatus: v.optional(v.string()),
     currentPeriodEnd: v.optional(v.number()),
@@ -211,6 +212,8 @@ export const applyPolarState = internalMutation({
 
     if (subscription) {
       await ctx.db.patch(subscription._id, {
+        cancelAtPeriodEnd:
+          args.cancelAtPeriodEnd ?? subscription.cancelAtPeriodEnd,
         checkoutId: args.checkoutId ?? subscription.checkoutId,
         checkoutStatus: args.checkoutStatus ?? subscription.checkoutStatus,
         currentPeriodEnd: args.currentPeriodEnd ?? subscription.currentPeriodEnd,
@@ -239,6 +242,7 @@ export const applyPolarState = internalMutation({
     const subscriptionId = await ctx.db.insert("subscriptions", {
       checkoutId: args.checkoutId,
       checkoutStatus: args.checkoutStatus,
+      cancelAtPeriodEnd: args.cancelAtPeriodEnd,
       createdAt: now,
       currentPeriodEnd: args.currentPeriodEnd,
       endedAt: args.endedAt,
