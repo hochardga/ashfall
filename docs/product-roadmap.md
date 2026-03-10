@@ -82,43 +82,43 @@
 **Phase prompt - give this to your coding agent:**
 > "Read docs/product-roadmap.md and find Phase 1. Then read only the listed Reference sections from docs/prd.md and docs/product-vision.md. Continue from the first unchecked task and mark each completed task in the roadmap. After all tasks, create branch `phase-1/core-investigation-loop`, commit, push, and open a PR."
 
-- [ ] **TASK-010** - Implement Convex schema for users, cases, objectives, evidence, progress, submissions
+- [x] **TASK-010** - Implement Convex schema for users, cases, objectives, evidence, progress, submissions
   Files: `convex/schema.ts`
   Notes: Use PRD entity definitions and indexes exactly, then run schema deploy.
 
-- [ ] **TASK-011** - Create onboarding queries/mutations and profile completion UI
+- [x] **TASK-011** - Create onboarding queries/mutations and profile completion UI
   Files: `convex/users.ts`, `src/app/onboarding/page.tsx`, `src/components/features/onboarding/*`
   Notes: Persist `displayName` and `investigatorAlias`; redirect authenticated users correctly.
 
-- [ ] **TASK-012** - Seed two launch cases and objective/evidence records
+- [x] **TASK-012** - Seed two launch cases and objective/evidence records
   Files: `convex/seeds.ts`, `scripts/seed-cases.ts`
   Notes: Seed realistic sample case data supporting the magic-moment objective chain.
 
-- [ ] **TASK-013** - Build dashboard case library with status badges and start/resume actions
+- [x] **TASK-013** - Build dashboard case library with status badges and start/resume actions
   Files: `convex/cases.ts`, `src/app/dashboard/page.tsx`, `src/components/features/cases/CaseCard.tsx`
   Notes: Display `not_started`, `in_progress`, and `solved` states per user.
 
-- [ ] **TASK-014** - Build case briefing page and current objective panel
+- [x] **TASK-014** - Build case briefing page and current objective panel
   Files: `src/app/case/[caseSlug]/page.tsx`, `src/components/features/objectives/ObjectivePanel.tsx`
   Notes: Include briefing narrative and objective prompt hierarchy.
 
-- [ ] **TASK-015** - Build evidence list and evidence viewer for document/transcript/photo types
+- [x] **TASK-015** - Build evidence list and evidence viewer for document/transcript/photo types
   Files: `convex/evidence.ts`, `src/components/features/evidence/EvidenceList.tsx`, `src/components/features/evidence/EvidenceViewer.tsx`
   Notes: Implement loading, empty, and error states per PRD.
 
-- [ ] **TASK-016** - Implement objective submission mutation with idempotent unlock logic
+- [x] **TASK-016** - Implement objective submission mutation with idempotent unlock logic
   Files: `convex/objectives.ts`, `convex/submissions.ts`
   Notes: Handle correct/incorrect responses and unlock next objective or case solved state.
 
-- [ ] **TASK-017** - Add director update modal and progression feedback UI
+- [x] **TASK-017** - Add director update modal and progression feedback UI
   Files: `src/components/features/objectives/DirectorUpdateModal.tsx`, `src/components/features/objectives/SubmissionForm.tsx`
   Notes: This is the visible magic-moment feedback layer; prioritize clarity and pacing.
 
-- [ ] **TASK-018** - Implement resume-state behavior and deep-linking into active objective
+- [x] **TASK-018** - Implement resume-state behavior and deep-linking into active objective
   Files: `convex/cases.ts`, `src/app/dashboard/page.tsx`, `src/lib/navigation.ts`
   Notes: Returning users should reach active objective in <=2 clicks.
 
-- [ ] **TASK-019** - Add basic analytics events for onboarding, objective submit, unlock, case solved
+- [x] **TASK-019** - Add basic analytics events for onboarding, objective submit, unlock, case solved
   Files: `src/lib/analytics.ts`, `src/app/**`, `src/components/features/**`
   Notes: Track event names aligned with PRD success metrics.
 

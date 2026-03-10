@@ -1,0 +1,11 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" fill="#121419"/>
+  <rect x="96" y="94" width="1008" height="712" rx="36" fill="#1D2128" stroke="#D3B16D" stroke-opacity="0.24"/>
+  <rect x="398" y="254" width="404" height="352" rx="28" fill="#2A3038"/>
+  <rect x="442" y="316" width="316" height="220" rx="18" fill="#181C21" stroke="#D3B16D" stroke-opacity="0.24"/>
+  <path d="M474 332L610 412L734 344" stroke="#F7F2E8" stroke-opacity="0.18" stroke-width="10" stroke-linecap="round"/>
+  <path d="M514 488L574 416L628 454L692 372" stroke="#F09A42" stroke-opacity="0.52" stroke-width="10" stroke-linecap="round" stroke-dasharray="16 14"/>
+  <path d="M430 604C516 662 680 662 770 604" stroke="#D3B16D" stroke-opacity="0.34" stroke-width="12" stroke-linecap="round"/>
+  <text x="160" y="720" fill="#F7F2E8" fill-opacity="0.82" font-size="54" font-family="monospace">Brass basket detail</text>
+  <text x="160" y="774" fill="#DCD4C5" fill-opacity="0.7" font-size="32" font-family="monospace">Burned memo scraps remain after Trent stayed behind in the sunroom.</text>
+</svg>

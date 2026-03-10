@@ -1,0 +1,17 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" fill="#171A1F"/>
+  <rect x="80" y="90" width="1040" height="720" rx="36" fill="#20242B" stroke="#D3B16D" stroke-opacity="0.25"/>
+  <circle cx="930" cy="180" r="82" fill="#F09A42" fill-opacity="0.18"/>
+  <rect x="170" y="210" width="210" height="170" rx="18" fill="#4F5968"/>
+  <rect x="408" y="256" width="230" height="132" rx="18" fill="#6A7483"/>
+  <rect x="694" y="220" width="178" height="188" rx="18" fill="#3E4652"/>
+  <rect x="890" y="300" width="140" height="130" rx="18" fill="#7F4E2D"/>
+  <path d="M176 208L312 132L516 132L646 206" stroke="#D3B16D" stroke-opacity="0.35" stroke-width="10"/>
+  <path d="M720 218L812 150L1010 150" stroke="#F7F2E8" stroke-opacity="0.2" stroke-width="8"/>
+  <path d="M152 620H1048" stroke="#F7F2E8" stroke-opacity="0.14" stroke-width="8" stroke-linecap="round"/>
+  <path d="M178 610L326 482L504 504L682 438L854 454L1010 368" stroke="#F09A42" stroke-opacity="0.6" stroke-width="8" stroke-linecap="round" stroke-dasharray="20 20"/>
+  <rect x="772" y="470" width="132" height="74" rx="14" fill="#D3B16D" fill-opacity="0.16" stroke="#D3B16D" stroke-opacity="0.65" stroke-width="4"/>
+  <text x="838" y="517" text-anchor="middle" fill="#F7F2E8" font-size="42" font-family="monospace">C-19</text>
+  <text x="160" y="704" fill="#F7F2E8" fill-opacity="0.8" font-size="56" font-family="monospace">Yard still captured 00:43</text>
+  <text x="160" y="760" fill="#DCD4C5" fill-opacity="0.68" font-size="32" font-family="monospace">Chalk path aligns with the rerouted customs lot.</text>
+</svg>

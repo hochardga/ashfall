@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink: #f7f2e8;
+  --color-ember: #f09a42;
+  --color-brass: #d3b16d;
+  --color-mist: #dcd4c5;
+  --color-veil: #15161a;
+  --color-panel: rgba(21, 22, 26, 0.74);
+  --color-panel-strong: rgba(12, 13, 16, 0.9);
+  --color-border: rgba(231, 211, 175, 0.18);
+  --color-success: #79d28c;
+  --color-warning: #ffca70;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top, rgba(240, 154, 66, 0.18), transparent 24%),
+    linear-gradient(180deg, #23252b 0%, #121317 52%, #0a0b0e 100%);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-ink);
+  font-family: var(--font-sans), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(240, 154, 66, 0.3);
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image:
+    linear-gradient(90deg, transparent 0, transparent 49%, rgba(255, 255, 255, 0.8) 50%, transparent 51%, transparent 100%),
+    linear-gradient(transparent 0, transparent 49%, rgba(255, 255, 255, 0.8) 50%, transparent 51%, transparent 100%);
+  background-size: 6px 6px;
+}
+
+.markdown > * + * {
+  margin-top: 1rem;
+}
+
+.markdown h2,
+.markdown h3 {
+  font-family: var(--font-display), serif;
+  letter-spacing: 0.02em;
+}
+
+.markdown ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.markdown p,
+.markdown li {
+  color: rgba(247, 242, 232, 0.88);
+  line-height: 1.7;
+}

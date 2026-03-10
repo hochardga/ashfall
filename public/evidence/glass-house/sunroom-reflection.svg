@@ -1,0 +1,14 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" fill="#16181D"/>
+  <rect x="82" y="86" width="1036" height="728" rx="38" fill="#1F242B" stroke="#D3B16D" stroke-opacity="0.24"/>
+  <path d="M174 706C310 460 464 312 632 264C774 222 902 236 1018 306" stroke="#F7F2E8" stroke-opacity="0.18" stroke-width="16" stroke-linecap="round"/>
+  <path d="M224 188L400 436L590 176L782 442L972 200" stroke="#F7F2E8" stroke-opacity="0.3" stroke-width="12" stroke-linecap="round"/>
+  <path d="M238 214H946" stroke="#79D28C" stroke-opacity="0.18" stroke-width="148" stroke-linecap="round"/>
+  <path d="M232 504H986" stroke="#79D28C" stroke-opacity="0.08" stroke-width="190" stroke-linecap="round"/>
+  <rect x="504" y="480" width="170" height="112" rx="16" fill="#D3B16D" fill-opacity="0.14" stroke="#D3B16D" stroke-opacity="0.52" stroke-width="4"/>
+  <circle cx="574" cy="536" r="22" fill="#F09A42" fill-opacity="0.42"/>
+  <circle cx="618" cy="536" r="22" fill="#F09A42" fill-opacity="0.22"/>
+  <circle cx="662" cy="536" r="22" fill="#F09A42" fill-opacity="0.42"/>
+  <text x="166" y="718" fill="#F7F2E8" fill-opacity="0.82" font-size="54" font-family="monospace">Conservatory still: skylight + fern line</text>
+  <text x="166" y="772" fill="#DCD4C5" fill-opacity="0.7" font-size="32" font-family="monospace">Reflection pattern confirms the meeting room was the sunroom.</text>
+</svg>
