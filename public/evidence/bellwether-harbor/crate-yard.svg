@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#0d1017"/>
+  <rect x="72" y="88" width="1056" height="724" rx="40" fill="url(#bg)"/>
+  <path d="M132 640h936" stroke="#d6b87a" stroke-opacity=".18" stroke-width="14"/>
+  <path d="M180 592h844" stroke="#9fb4c7" stroke-opacity=".16" stroke-width="10"/>
+  <rect x="184" y="338" width="208" height="186" rx="20" fill="#202632"/>
+  <rect x="430" y="286" width="248" height="238" rx="24" fill="#1a1f2b"/>
+  <rect x="720" y="244" width="280" height="280" rx="28" fill="#171d28"/>
+  <path d="M800 168 996 314" stroke="#d6b87a" stroke-opacity=".34" stroke-width="8"/>
+  <circle cx="800" cy="168" r="18" fill="#d6b87a" fill-opacity=".58"/>
+  <circle cx="996" cy="314" r="18" fill="#d6b87a" fill-opacity=".4"/>
+  <text x="166" y="178" fill="#f3eee3" font-family="Georgia, serif" font-size="74">Bellwether Harbor</text>
+  <text x="170" y="236" fill="#c5ced8" font-family="Arial, sans-serif" font-size="28" letter-spacing="8">CRATE YARD STILL</text>
+  <defs>
+    <linearGradient id="bg" x1="108" x2="1060" y1="112" y2="802" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1a2230"/>
+      <stop offset=".55" stop-color="#121720"/>
+      <stop offset="1" stop-color="#090c12"/>
+    </linearGradient>
+  </defs>
+</svg>

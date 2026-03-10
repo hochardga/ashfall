@@ -9,10 +9,44 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", hint: "Cases" },
-  { href: "/case/nightglass-archive", label: "Field File", hint: "Evidence" },
-  { href: "/resolution/nightglass-archive", label: "Resolution", hint: "Summary" },
   { href: "/account/billing", label: "Billing", hint: "Membership" },
 ];
+
+function getHeaderCopy(pathname: string) {
+  if (pathname.startsWith("/case/")) {
+    return {
+      title: "Investigation in progress",
+      body:
+        "Briefing, active objective, and unlocked evidence stay aligned here so the clue chain is easy to follow.",
+      badge: "Field File",
+    };
+  }
+
+  if (pathname.startsWith("/resolution/")) {
+    return {
+      title: "Resolution staging",
+      body:
+        "Solved cases hand off into the debrief route from here while the final narrative flow is still being built.",
+      badge: "Debrief",
+    };
+  }
+
+  if (pathname.startsWith("/account/")) {
+    return {
+      title: "Membership controls",
+      body:
+        "Billing remains a protected route so entitlement work can land without changing the surrounding shell.",
+      badge: "Account",
+    };
+  }
+
+  return {
+    title: "Case library",
+    body:
+      "Phase 1 is focused on getting new investigators from onboarding to their first unlocked director update without friction.",
+    badge: "Phase 1",
+  };
+}
 
 export function AppShell({
   children,
@@ -24,6 +58,7 @@ export function AppShell({
   userName: string;
 }) {
   const pathname = usePathname();
+  const headerCopy = getHeaderCopy(pathname);
 
   return (
     <div className="min-h-screen bg-transparent text-ashfall-text">
@@ -79,14 +114,13 @@ export function AppShell({
           <header className="mb-6 flex flex-col gap-4 rounded-lg border border-ashfall-border/70 bg-black/10 px-5 py-4 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-xs uppercase tracking-[0.28em] text-ashfall-secondary">
-                Operations Board
+                {headerCopy.title}
               </p>
               <p className="mt-2 text-sm text-ashfall-text-muted">
-                Every protected route now inherits a consistent shell, tokenized
-                typography, and room for investigation-specific modules.
+                {headerCopy.body}
               </p>
             </div>
-            <StatusBadge tone="info">Phase 0</StatusBadge>
+            <StatusBadge tone="info">{headerCopy.badge}</StatusBadge>
           </header>
           <main className="pb-8">{children}</main>
         </div>

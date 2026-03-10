@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#0b0d11"/>
+  <rect x="110" y="120" width="980" height="660" rx="24" fill="#161b22" stroke="#3a4454" stroke-width="8"/>
+  <rect x="360" y="160" width="480" height="320" rx="28" fill="#242b36" stroke="#546278" stroke-width="12"/>
+  <path d="M410 520h380" stroke="#64748d" stroke-width="14" stroke-linecap="round"/>
+  <path d="M470 560h260" stroke="#64748d" stroke-width="14" stroke-linecap="round"/>
+  <path d="M510 600h180" stroke="#64748d" stroke-width="14" stroke-linecap="round"/>
+  <path d="M250 220v460" stroke="#7f8fa8" stroke-width="18" stroke-linecap="round"/>
+  <path d="M210 260h80M210 340h80M210 420h80M210 500h80M210 580h80" stroke="#7f8fa8" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="860" cy="560" r="110" fill="#b89a62" fill-opacity=".1" stroke="#b89a62" stroke-width="10"/>
+  <path d="M795 560h130" stroke="#b89a62" stroke-width="18" stroke-linecap="round"/>
+  <path d="M860 495v130" stroke="#b89a62" stroke-width="18" stroke-linecap="round"/>
+  <text x="110" y="78" fill="#b89a62" font-family="monospace" font-size="42" letter-spacing="6">SKYLIGHT HATCH SCAN</text>
+  <text x="1030" y="836" fill="#96a1b3" font-family="monospace" font-size="28" text-anchor="end">FORENSIC IMAGE 11-B</text>
+</svg>

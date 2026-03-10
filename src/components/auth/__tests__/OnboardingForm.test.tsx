@@ -39,7 +39,7 @@ describe("OnboardingForm", () => {
     await waitFor(() => {
       expect(completeOnboardingMock).toHaveBeenCalledWith({
         displayName: "Phase Zero Tester",
-        alias: "phase-zero-tester",
+        investigatorAlias: "phase-zero-tester",
       });
     });
 

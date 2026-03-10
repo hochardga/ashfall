@@ -1,4 +1,4 @@
-import { OnboardingForm } from "@/components/auth/OnboardingForm";
+import { InvestigatorProfileForm } from "@/components/features/onboarding/InvestigatorProfileForm";
 import { requirePendingOnboarding } from "@/lib/auth";
 
 export default async function OnboardingPage({
@@ -13,7 +13,7 @@ export default async function OnboardingPage({
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#111318] px-6 py-16">
-      <OnboardingForm nextPath={nextPath} />
+      <InvestigatorProfileForm nextPath={nextPath} />
     </main>
   );
 }
