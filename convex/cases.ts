@@ -4,6 +4,7 @@ import {
   getCaseProgressForUser,
   getCompletedObjectiveIdSet,
   getCurrentObjective,
+  hasMissingCurrentObjective,
   getObjectivesForCase,
   getUnlockedObjectiveIds,
 } from "./lib/caseState";
@@ -134,6 +135,10 @@ export const getBySlug = query({
     const currentObjective = getCurrentObjective(objectives, progress);
     const completedIds = getCompletedObjectiveIdSet(progress);
     const unlockedIds = getUnlockedObjectiveIds(objectives, progress);
+    const missingCurrentObjective = hasMissingCurrentObjective(
+      objectives,
+      progress,
+    );
 
     return {
       caseId: caseDocument._id,
@@ -147,10 +152,9 @@ export const getBySlug = query({
       currentObjectiveSlug: currentObjective?.slug ?? null,
       startedAt: progress?.startedAt ?? null,
       solvedAt: progress?.solvedAt ?? null,
-      stateIssue:
-        progress?.status === "in_progress" && !currentObjective
-          ? "Your active objective is unavailable. Contact support@ashfallcollective.com."
-          : null,
+      stateIssue: missingCurrentObjective
+        ? "Your active objective is unavailable. Contact support@ashfallcollective.com."
+        : null,
       objectives: objectives.map((objective) => ({
         objectiveId: objective._id,
         slug: objective.slug,

@@ -209,6 +209,7 @@ export function CaseInvestigationScreen({
           isStartingCase={isStartingCase}
           objective={objectiveData}
           objectives={caseData.objectives as ObjectiveSummary[]}
+          stateIssue={caseData.stateIssue}
           onProgressed={handleProgression}
           onSelectObjective={handleSelectObjective}
           onStartCase={() => void handleStartCase()}

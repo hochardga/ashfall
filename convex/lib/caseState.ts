@@ -30,6 +30,24 @@ export function getCompletedObjectiveIdSet(
   return new Set((progress?.completedObjectiveIds ?? []).map((id) => id.toString()));
 }
 
+export function hasMissingCurrentObjective(
+  objectives: Doc<"objectives">[],
+  progress: Doc<"caseProgress"> | null,
+) {
+  if (
+    !progress ||
+    progress.status !== "in_progress" ||
+    !progress.currentObjectiveId
+  ) {
+    return false;
+  }
+
+  return !objectives.some(
+    (objective) =>
+      objective._id.toString() === progress.currentObjectiveId?.toString(),
+  );
+}
+
 export function getCurrentObjective(
   objectives: Doc<"objectives">[],
   progress: Doc<"caseProgress"> | null,

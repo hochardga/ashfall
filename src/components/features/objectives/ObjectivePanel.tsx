@@ -40,6 +40,7 @@ export function ObjectivePanel({
   isStartingCase,
   objective,
   objectives,
+  stateIssue,
   onProgressed,
   onSelectObjective,
   onStartCase,
@@ -50,11 +51,20 @@ export function ObjectivePanel({
   isStartingCase: boolean;
   objective: ObjectiveDetail;
   objectives: ObjectiveSummary[];
+  stateIssue: string | null;
   onProgressed: (nextObjectiveSlug?: string, caseSolved?: boolean) => void;
   onSelectObjective: (objectiveSlug: string) => void;
   onStartCase: () => void;
 }) {
   function renderAction() {
+    if (stateIssue) {
+      return (
+        <div className="rounded-2xl border border-ashfall-error/40 bg-ashfall-error/10 px-4 py-4 text-sm leading-7 text-ashfall-text">
+          {stateIssue}
+        </div>
+      );
+    }
+
     if (caseStatus === "not_started") {
       return (
         <div className="space-y-4">
