@@ -11,8 +11,8 @@ export default async function AppLayout({
 
   return (
     <AppShell
-      userAlias={user.alias ?? "pending-alias"}
-      userName={user.name ?? user.email ?? "Investigator"}
+      userAlias={user.investigatorAlias || "pending-alias"}
+      userName={user.displayName || user.name || user.email || "Investigator"}
     >
       {children}
     </AppShell>

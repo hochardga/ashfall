@@ -6,9 +6,15 @@ export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
     Password({
       profile(params) {
         const email = String(params.email ?? "").trim().toLowerCase();
+        const now = Date.now();
 
         return {
           email,
+          authUserId: email,
+          displayName: "",
+          investigatorAlias: "",
+          createdAt: now,
+          updatedAt: now,
           role: "member",
           onboardingCompleted: false,
         };
