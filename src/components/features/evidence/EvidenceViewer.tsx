@@ -103,8 +103,10 @@ function PhotoEvidenceViewer({ evidence }: { evidence: EvidenceItem }) {
           priority={false}
           src={evidence.fileUrl}
           style={{
+            height: "auto",
             transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})`,
             transition: dragState ? "none" : "transform 180ms ease",
+            width: "auto",
           }}
           unoptimized
           width={1200}

@@ -2,10 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import {
-  SubmissionForm,
-  type SubmissionProgression,
-} from "../SubmissionForm";
+import { SubmissionForm, type SubmissionResult } from "../SubmissionForm";
 
 const {
   submitObjectiveMock,
@@ -34,7 +31,7 @@ describe("SubmissionForm", () => {
     vi.clearAllMocks();
   });
 
-  function renderForm(onProgressed = vi.fn<(progression: SubmissionProgression) => void>()) {
+  function renderForm(onResolved = vi.fn<(result: SubmissionResult) => void>()) {
     render(
       <SubmissionForm
         caseId={"case-1" as never}
@@ -42,11 +39,11 @@ describe("SubmissionForm", () => {
         objectiveId={"objective-1" as never}
         objectiveSlug="trace-the-freight-lift"
         objectiveTitle="Trace the unseen exit"
-        onProgressed={onProgressed}
+        onResolved={onResolved}
       />,
     );
 
-    return { onProgressed };
+    return { onResolved };
   }
 
   it("shows actionable feedback for incorrect submissions", async () => {
@@ -80,9 +77,9 @@ describe("SubmissionForm", () => {
     expect(trackCaseSolvedMock).not.toHaveBeenCalled();
   });
 
-  it("opens the director update modal and completes solved-case progression", async () => {
+  it("reports successful submissions to the parent progression handler", async () => {
     const user = userEvent.setup();
-    const { onProgressed } = renderForm();
+    const { onResolved } = renderForm();
 
     submitObjectiveMock.mockResolvedValueOnce({
       isCorrect: true,
@@ -97,8 +94,6 @@ describe("SubmissionForm", () => {
     );
     await user.click(screen.getByRole("button", { name: "Send to director" }));
 
-    expect(await screen.findByText("Objective closed")).toBeInTheDocument();
-    expect(screen.getByText("Director Vale: File closed.")).toBeInTheDocument();
     expect(trackObjectiveUnlockedMock).toHaveBeenCalledWith({
       caseSlug: "nightglass-archive",
       objectiveSlug: "trace-the-freight-lift",
@@ -106,12 +101,10 @@ describe("SubmissionForm", () => {
     expect(trackCaseSolvedMock).toHaveBeenCalledWith({
       caseSlug: "nightglass-archive",
     });
-
-    await user.click(screen.getByRole("button", { name: "Open debrief" }));
-
-    expect(onProgressed).toHaveBeenCalledWith({
+    expect(onResolved).toHaveBeenCalledWith({
       caseSolved: true,
       nextObjectiveSlug: undefined,
+      directorUpdateMarkdown: "Director Vale: File closed.",
     });
   });
 });

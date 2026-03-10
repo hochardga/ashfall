@@ -1,13 +1,15 @@
 import Link from "next/link";
 import type { Id } from "../../../../convex/_generated/dataModel";
+import { useState } from "react";
 import { buildResolutionHref } from "@/lib/navigation";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { RichText } from "@/components/ui/rich-text";
+import { DirectorUpdateModal } from "@/components/features/objectives/DirectorUpdateModal";
 import {
   SubmissionForm,
-  type SubmissionProgression,
+  type SubmissionResult,
 } from "@/components/features/objectives/SubmissionForm";
 import { cn } from "@/lib/utils";
 
@@ -56,6 +58,10 @@ export function ObjectivePanel({
   onSelectObjective: (objectiveSlug: string) => void;
   onStartCase: () => void;
 }) {
+  const [pendingResult, setPendingResult] = useState<SubmissionResult | null>(
+    null,
+  );
+
   function renderAction() {
     if (stateIssue) {
       return (
@@ -112,73 +118,87 @@ export function ObjectivePanel({
         objectiveId={objective.objectiveId}
         objectiveSlug={objective.slug}
         objectiveTitle={objective.title}
-        onProgressed={(progression: SubmissionProgression) =>
-          onProgressed(progression.nextObjectiveSlug, progression.caseSolved)
-        }
+        onResolved={setPendingResult}
       />
     );
   }
 
   return (
-    <div className="space-y-6">
-      <Card eyebrow="Current objective" title={objective.title}>
-        <div className="flex flex-wrap items-center gap-2">
-          <StatusBadge tone={objective.isCompleted ? "success" : "info"}>
-            Objective {objective.order} of {objective.totalObjectives}
-          </StatusBadge>
-          <StatusBadge tone="neutral">
-            {objective.unlockedObjectiveCount} unlocked
-          </StatusBadge>
-        </div>
-        <RichText className="mt-5" content={objective.prompt} />
-        <div className="mt-6">{renderAction()}</div>
-      </Card>
-      <Card eyebrow="Objective ladder" title="Progression map">
-        <div className="space-y-3">
-          {objectives.map((item) => (
-            <button
-              className={cn(
-                "flex w-full items-start justify-between rounded-2xl border px-4 py-4 text-left transition",
-                item.isCurrent
-                  ? "border-ashfall-secondary/35 bg-ashfall-secondary/10"
-                  : item.isUnlocked
-                    ? "border-white/10 bg-white/5 hover:border-ashfall-border hover:bg-white/10"
-                    : "cursor-not-allowed border-white/5 bg-black/15 opacity-65",
-              )}
-              disabled={!item.isUnlocked}
-              key={item.objectiveId}
-              onClick={() => onSelectObjective(item.slug)}
-              type="button"
-            >
-              <div>
-                <p className="text-xs uppercase tracking-[0.22em] text-ashfall-secondary/80">
-                  Objective {item.order}
-                </p>
-                <p className="mt-2 text-lg text-ashfall-text">{item.title}</p>
-              </div>
-              <StatusBadge
-                tone={
-                  item.isCompleted
-                    ? "success"
-                    : item.isCurrent
-                      ? "info"
-                      : item.isUnlocked
-                        ? "warning"
-                        : "neutral"
-                }
-              >
-                {item.isCompleted
-                  ? "Closed"
-                  : item.isCurrent
-                    ? "Active"
+    <>
+      <div className="space-y-6">
+        <Card eyebrow="Current objective" title={objective.title}>
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusBadge tone={objective.isCompleted ? "success" : "info"}>
+              Objective {objective.order} of {objective.totalObjectives}
+            </StatusBadge>
+            <StatusBadge tone="neutral">
+              {objective.unlockedObjectiveCount} unlocked
+            </StatusBadge>
+          </div>
+          <RichText className="mt-5" content={objective.prompt} />
+          <div className="mt-6">{renderAction()}</div>
+        </Card>
+        <Card eyebrow="Objective ladder" title="Progression map">
+          <div className="space-y-3">
+            {objectives.map((item) => (
+              <button
+                className={cn(
+                  "flex w-full items-start justify-between rounded-2xl border px-4 py-4 text-left transition",
+                  item.isCurrent
+                    ? "border-ashfall-secondary/35 bg-ashfall-secondary/10"
                     : item.isUnlocked
-                      ? "Review"
-                      : "Locked"}
-              </StatusBadge>
-            </button>
-          ))}
-        </div>
-      </Card>
-    </div>
+                      ? "border-white/10 bg-white/5 hover:border-ashfall-border hover:bg-white/10"
+                      : "cursor-not-allowed border-white/5 bg-black/15 opacity-65",
+                )}
+                disabled={!item.isUnlocked}
+                key={item.objectiveId}
+                onClick={() => onSelectObjective(item.slug)}
+                type="button"
+              >
+                <div>
+                  <p className="text-xs uppercase tracking-[0.22em] text-ashfall-secondary/80">
+                    Objective {item.order}
+                  </p>
+                  <p className="mt-2 text-lg text-ashfall-text">{item.title}</p>
+                </div>
+                <StatusBadge
+                  tone={
+                    item.isCompleted
+                      ? "success"
+                      : item.isCurrent
+                        ? "info"
+                        : item.isUnlocked
+                          ? "warning"
+                          : "neutral"
+                  }
+                >
+                  {item.isCompleted
+                    ? "Closed"
+                    : item.isCurrent
+                      ? "Active"
+                      : item.isUnlocked
+                        ? "Review"
+                        : "Locked"}
+                </StatusBadge>
+              </button>
+            ))}
+          </div>
+        </Card>
+      </div>
+      <DirectorUpdateModal
+        caseSolved={pendingResult?.caseSolved ?? false}
+        isOpen={pendingResult !== null}
+        markdown={pendingResult?.directorUpdateMarkdown}
+        onContinue={() => {
+          if (!pendingResult) {
+            return;
+          }
+
+          const nextResult = pendingResult;
+          setPendingResult(null);
+          onProgressed(nextResult.nextObjectiveSlug, nextResult.caseSolved);
+        }}
+      />
+    </>
   );
 }
